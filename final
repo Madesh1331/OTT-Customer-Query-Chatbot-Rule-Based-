@@ -1,0 +1,26 @@
+# Simple OTT Chatbot (rule-based)
+
+def chatbot(user_input):
+    user_input = user_input.lower()
+
+    if "subscription" in user_input or "price" in user_input:
+        return "Our subscription starts at $5.99 per month. Would you like more details?"
+    elif "recommend" in user_input or "movie" in user_input:
+        return "I recommend you watch 'Stranger Things' or 'Money Heist'."
+    elif "problem" in user_input or "error" in user_input:
+        return "Sorry for the trouble! Try restarting the app. If the issue continues, contact support."
+    elif "hello" in user_input or "hi" in user_input:
+        return "Hello! How can I help you today with your OTT account?"
+    else:
+        return "I'm not sure about that. Please check our Help Center."
+
+# Run chatbot
+print("OTT Chatbot: Hello! Ask me anything about movies or subscriptions.\n")
+
+while True:
+    query = input("You: ")
+    if query.lower() in ["bye", "exit", "quit"]:
+        print("OTT Chatbot: Goodbye 👋")
+        break
+    response = chatbot(query)
+    print("OTT Chatbot:", response)
